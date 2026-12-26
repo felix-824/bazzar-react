@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 
 import type { RootState } from '../../app/store'
 import axiosInstance from '../../lib/axios'
+import { clearCheckoutAttempt, prepareCheckoutAttempt, type CheckoutAttempt } from '../../lib/checkout'
 import {
   clearCart,
   decreaseQuantity,
@@ -104,6 +105,8 @@ function getErrorMessage(error: unknown) {
 function Cart() {
   const dispatch = useDispatch()
   const cartItems = useSelector((state: RootState) => state.cart.items)
+  const member = useSelector((state: RootState) => state.auth.member)
+  const checkoutAttempt = useRef<CheckoutAttempt>()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [orderMessage, setOrderMessage] = useState('')
   const [orderError, setOrderError] = useState('')
@@ -132,7 +135,17 @@ function Cart() {
     }
 
     try {
-      await axiosInstance.post('/order/create', payload)
+      let storage: Storage | undefined
+      try { storage = window.sessionStorage } catch { /* Use the in-memory attempt if storage is disabled. */ }
+      const attempt = prepareCheckoutAttempt(member?._id || '', payload.orderItems, checkoutAttempt.current, storage)
+      checkoutAttempt.current = attempt
+      const response = await axiosInstance.post('/order/create', payload, { headers: { 'Idempotency-Key': attempt.key } })
+      clearCheckoutAttempt(attempt, storage)
+      checkoutAttempt.current = undefined
+      if (response.data?.orderStatus === 'DELETE') {
+        setOrderError('This checkout was cancelled. Submit again to create a new order.')
+        return
+      }
 
       dispatch(clearCart())
       setOrderMessage('Order created successfully.')
