@@ -1,3 +1,4 @@
+import { imageUrl as getImageUrl } from '../../lib/config'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useParams } from 'react-router-dom'
@@ -7,7 +8,6 @@ import axiosInstance from '../../lib/axios'
 import type { Product } from '../../types/product'
 import './ProductDetail.css'
 
-const API_URL = 'http://localhost:3001'
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat('ko-KR', {
@@ -25,21 +25,7 @@ function formatLabel(value: string) {
     .join(' ')
 }
 
-function getImageUrl(image?: string) {
-  if (!image) {
-    return ''
-  }
 
-  if (image.startsWith('http')) {
-    return image
-  }
-
-  if (image.startsWith('/')) {
-    return `${API_URL}${image}`
-  }
-
-  return `${API_URL}/${image}`
-}
 
 function ProductDetail() {
   const dispatch = useDispatch()

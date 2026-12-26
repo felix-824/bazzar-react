@@ -1,3 +1,4 @@
+import { imageUrl as getImageUrl } from '../../lib/config'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
@@ -8,7 +9,6 @@ import axiosInstance from '../../lib/axios'
 import type { Order, OrderStatus } from '../../types/order'
 import './Orders.css'
 
-const API_URL = 'http://localhost:3001'
 
 const statusLabels: Record<OrderStatus, string> = {
   PAUSE: 'Pending',
@@ -45,21 +45,7 @@ function formatOrderDate(date?: string) {
   }).format(parsedDate)
 }
 
-function getImageUrl(image?: string) {
-  if (!image) {
-    return ''
-  }
 
-  if (image.startsWith('http')) {
-    return image
-  }
-
-  if (image.startsWith('/')) {
-    return `${API_URL}${image}`
-  }
-
-  return `${API_URL}/${image}`
-}
 
 function getErrorMessage(error: unknown) {
   if (error instanceof AxiosError) {

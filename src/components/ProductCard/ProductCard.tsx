@@ -1,3 +1,4 @@
+import { imageUrl as getImageUrl } from '../../lib/config'
 import type { KeyboardEvent, MouseEvent } from 'react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -8,7 +9,6 @@ interface ProductCardProps {
   product: Product
 }
 
-const API_URL = 'http://localhost:3001'
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat('ko-KR', {
@@ -26,21 +26,7 @@ function formatLabel(value: string) {
     .join(' ')
 }
 
-function getImageUrl(image?: string) {
-  if (!image) {
-    return ''
-  }
 
-  if (image.startsWith('http')) {
-    return image
-  }
-
-  if (image.startsWith('/')) {
-    return `${API_URL}${image}`
-  }
-
-  return `${API_URL}/${image}`
-}
 
 function ProductCard({ product }: ProductCardProps) {
   const navigate = useNavigate()

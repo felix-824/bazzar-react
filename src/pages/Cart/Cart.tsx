@@ -1,3 +1,4 @@
+import { imageUrl as getImageUrl } from '../../lib/config'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
@@ -13,7 +14,6 @@ import {
 } from '../../features/cart/cartSlice'
 import './Cart.css'
 
-const API_URL = 'http://localhost:3001'
 const DELIVERY_FEE = 3000
 type PaymentMethod = 'CASH' | 'CARD'
 
@@ -67,21 +67,7 @@ function formatLabel(value: string) {
     .join(' ')
 }
 
-function getImageUrl(image?: string) {
-  if (!image) {
-    return ''
-  }
 
-  if (image.startsWith('http')) {
-    return image
-  }
-
-  if (image.startsWith('/')) {
-    return `${API_URL}${image}`
-  }
-
-  return `${API_URL}/${image}`
-}
 
 function getErrorMessage(error: unknown) {
   if (typeof error === 'object' && error !== null && 'response' in error) {

@@ -1,3 +1,4 @@
+import { imageUrl as getMemberImageUrl } from '../../lib/config'
 import type { ChangeEvent, FormEvent } from 'react'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -10,7 +11,6 @@ import axiosInstance from '../../lib/axios'
 import type { Member } from '../../types/member'
 import './Profile.css'
 
-const API_URL = 'http://localhost:3001'
 
 function getMemberFromResponse(data: unknown): Member | null {
   if (typeof data !== 'object' || data === null) {
@@ -44,21 +44,7 @@ function getErrorMessage(error: unknown) {
   return 'Something went wrong. Please try again.'
 }
 
-function getMemberImageUrl(image?: string) {
-  if (!image) {
-    return ''
-  }
 
-  if (image.startsWith('http')) {
-    return image
-  }
-
-  if (image.startsWith('/')) {
-    return `${API_URL}${image}`
-  }
-
-  return `${API_URL}/${image}`
-}
 
 function Profile() {
   const dispatch = useDispatch()

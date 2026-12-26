@@ -1,9 +1,10 @@
 import axios from 'axios'
+import { clientConfig } from './config'
 
 
 
 const axiosInstance = axios.create({
-  baseURL: 'http://localhost:3001',
+  baseURL: clientConfig.apiBase,
   withCredentials: true,
 })
 
